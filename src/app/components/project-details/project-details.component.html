@@ -1,0 +1,8 @@
+<div class="container mt-4" *ngIf="project">
+  <h2>Détails du projet: {{ project.name }}</h2>
+  <p>{{ project.description }}</p>
+
+  <app-task-list [projectId]="projectId"></app-task-list>
+
+  <button class="btn btn-secondary mt-3" routerLink="/projects">Retour à la liste</button>
+</div>

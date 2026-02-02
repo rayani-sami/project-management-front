@@ -1,0 +1,70 @@
+<div class="container mt-4">
+  <h2>Gestion des Projets</h2>
+
+  <button class="btn btn-primary mb-3" (click)="showForm = !showForm">
+    {{ showForm ? 'Annuler' : 'Nouveau Projet' }}
+  </button>
+
+  <!-- Formulaire de création -->
+  <div *ngIf="showForm" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Nouveau Projet</h5>
+      <div class="mb-3">
+        <label for="projectName" class="form-label">Nom *</label>
+        <input
+          type="text"
+          class="form-control"
+          id="projectName"
+          [(ngModel)]="newProject.name"
+          placeholder="Nom du projet"
+        >
+      </div>
+      <div class="mb-3">
+        <label for="projectDescription" class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          id="projectDescription"
+          [(ngModel)]="newProject.description"
+          rows="3"
+          placeholder="Description du projet"
+        ></textarea>
+      </div>
+      <button class="btn btn-success" (click)="createProject()">Créer</button>
+    </div>
+  </div>
+
+  <!-- Liste des projets -->
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let project of projects">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ project.name }}</h5>
+          <p class="card-text">{{ project.description || 'Aucune description' }}</p>
+          <p class="card-text">
+            <small class="text-muted">
+              Créé le {{ project.createdAt | date:'dd/MM/yyyy' }}
+            </small>
+          </p>
+          <div class="d-flex justify-content-between">
+            <button
+              class="btn btn-info btn-sm"
+              (click)="viewProjectDetails(project._id)"
+            >
+              Voir les tâches
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteProject(project._id)"
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="projects.length === 0" class="alert alert-info">
+    Aucun projet disponible. Créez votre premier projet !
+  </div>
+</div>
